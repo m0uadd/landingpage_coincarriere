@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutez le bon profil, plus vite — CoinCarrière</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cc-navy: #0d1f3c;
+    --cc-navy-deep: #081529;
+    --cc-navy-mid: #162d52;
+    --cc-green: #22c472;
+    --cc-green-dark: #18a05c;
+    --cc-green-light: #d4f5e4;
+    --cc-white: #ffffff;
+    --cc-off: #f6f8fc;
+    --cc-gray: #8a98ae;
+    --cc-border: rgba(255,255,255,0.08);
+    --cc-text: #e8edf5;
+    --cc-muted: #6b7d96;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cc-navy-deep);
+    color: var(--cc-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Sora', sans-serif; }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(8,21,41,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cc-border);
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 32px; }
+
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    color: var(--cc-gray);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cc-white); }
+
+  .nav-cta {
+    background: var(--cc-green) !important;
+    color: var(--cc-navy-deep) !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--cc-green-dark) !important; transform: translateY(-1px); }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(34,196,114,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 10% 20%, rgba(34,196,114,0.04) 0%, transparent 60%),
+                var(--cc-navy-deep);
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(34,196,114,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,196,114,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(34,196,114,0.1);
+    border: 1px solid rgba(34,196,114,0.25);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--cc-green);
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--cc-green); border-radius: 50%; animation: pulse 2s ease infinite; }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--cc-white);
+    margin-bottom: 24px;
+  }
+
+  .hero-title .accent { color: var(--cc-green); }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--cc-gray);
+    line-height: 1.65;
+    margin-bottom: 40px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; flex-direction: column; gap: 16px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--cc-green);
+    color: var(--cc-navy-deep);
+    padding: 18px 36px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 32px rgba(34,196,114,0.25);
+    width: fit-content;
+  }
+
+  .btn-primary:hover {
+    background: var(--cc-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(34,196,114,0.35);
+  }
+
+  .hero-free {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--cc-gray);
+  }
+
+  .hero-free::before {
+    content: '✓';
+    width: 18px; height: 18px;
+    background: rgba(34,196,114,0.15);
+    color: var(--cc-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .dashboard-mock {
+    background: var(--cc-navy-mid);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .dash-header {
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .dash-title-bar { margin-left: 8px; font-family: 'Sora', sans-serif; font-size: 12px; color: var(--cc-gray); }
+
+  .dash-body { padding: 20px; }
+
+  .dash-stats {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--cc-white); }
+  .stat-label { font-size: 11px; color: var(--cc-gray); margin-top: 2px; }
+  .stat-num.green { color: var(--cc-green); }
+
+  .dash-pipeline-title { font-size: 12px; color: var(--cc-gray); margin-bottom: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .pipeline {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+  }
+
+  .pipe-col {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .pipe-col-title { font-size: 10px; color: var(--cc-gray); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .candidate-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .cand-avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: var(--cc-navy-deep);
+    flex-shrink: 0;
+  }
+
+  .cand-name { font-size: 10px; color: var(--cc-text); line-height: 1.3; }
+
+  .pipe-col.active { border-color: rgba(34,196,114,0.3); }
+  .pipe-col.active .pipe-col-title { color: var(--cc-green); }
+
+  .hero-float-card {
+    position: absolute;
+    background: var(--cc-navy-mid);
+    border: 1px solid rgba(34,196,114,0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .float-top { top: -20px; right: -20px; animation: float 5s ease-in-out infinite 1s; }
+  .float-bottom { bottom: -20px; left: -20px; animation: float 7s ease-in-out infinite 0.5s; }
+
+  .float-label { font-size: 11px; color: var(--cc-gray); margin-bottom: 4px; }
+  .float-value { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--cc-green); }
+
+  /* ─── LOGOS ───────────────────────────────────────── */
+  #logos {
+    padding: 60px 5vw;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid var(--cc-border);
+    border-bottom: 1px solid var(--cc-border);
+  }
+
+  .logos-label {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cc-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .logos-strip {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+
+  .logos-track {
+    display: flex; align-items: center; gap: 40px;
+    width: max-content;
+    animation: scroll-logos 30s linear infinite;
+  }
+
+  @keyframes scroll-logos {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .logo-item {
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) invert(1) opacity(0.35);
+    transition: filter 0.3s;
+    flex-shrink: 0;
+  }
+
+  .logo-item:hover { filter: brightness(0) invert(1) opacity(0.7); }
+
+  .logos-stats {
+    display: flex; justify-content: center; gap: 48px;
+    margin-top: 36px;
+  }
+
+  .lstat { text-align: center; }
+  .lstat-num { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 700; color: var(--cc-white); }
+  .lstat-label { font-size: 13px; color: var(--cc-muted); margin-top: 2px; }
+
+  /* ─── PROCESS ─────────────────────────────────────── */
+  #process {
+    padding: 100px 5vw;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cc-green);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--cc-white);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--cc-gray);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--cc-border);
+    border: 1px solid var(--cc-border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .process-step {
+    background: var(--cc-navy-mid);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .process-step:hover { background: rgba(34,196,114,0.05); }
+
+  .step-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(34,196,114,0.15);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
+  }
+
+  .step-icon {
+    width: 44px; height: 44px;
+    background: rgba(34,196,114,0.1);
+    border: 1px solid rgba(34,196,114,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .step-icon svg { width: 20px; height: 20px; stroke: var(--cc-green); fill: none; stroke-width: 1.8; }
+
+  .step-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cc-white);
+    margin-bottom: 10px;
+  }
+
+  .step-desc { font-size: 14px; color: var(--cc-gray); line-height: 1.6; }
+
+  /* ─── FEATURES ────────────────────────────────────── */
+  #features {
+    padding: 100px 5vw;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid var(--cc-border);
+  }
+
+  .features-inner { max-width: 1280px; margin: 0 auto; }
+
+  .features-header { margin-bottom: 60px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--cc-navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(34,196,114,0.3);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: rgba(34,196,114,0.1);
+    border: 1px solid rgba(34,196,114,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .feature-icon svg { width: 22px; height: 22px; stroke: var(--cc-green); fill: none; stroke-width: 1.8; }
+
+  .feature-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cc-white);
+    margin-bottom: 10px;
+  }
+
+  .feature-desc { font-size: 14px; color: var(--cc-gray); line-height: 1.65; }
+
+  /* ─── TESTIMONIAL ─────────────────────────────────── */
+  #testimonial {
+    padding: 100px 5vw;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  blockquote {
+    position: relative;
+    padding: 40px;
+    background: var(--cc-navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid var(--cc-green);
+    border-radius: 16px;
+  }
+
+  .quote-icon {
+    font-size: 56px;
+    line-height: 1;
+    color: rgba(34,196,114,0.2);
+    font-family: Georgia, serif;
+    position: absolute;
+    top: 20px;
+    left: 32px;
+  }
+
+  blockquote p {
+    font-size: 19px;
+    color: var(--cc-text);
+    line-height: 1.65;
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 24px;
+    padding-top: 20px;
+  }
+
+  .quote-author { display: flex; align-items: center; gap: 12px; }
+
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--cc-green-dark), var(--cc-green));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--cc-navy-deep);
+  }
+
+  .author-name { font-weight: 600; font-size: 15px; color: var(--cc-white); }
+  .author-role { font-size: 13px; color: var(--cc-gray); }
+
+  .stats-stack { display: flex; flex-direction: column; gap: 20px; }
+
+  .stat-big {
+    background: var(--cc-navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .stat-big-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--cc-green);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .stat-big-label { font-size: 15px; color: var(--cc-gray); line-height: 1.5; }
+
+  /* ─── VIDEO ───────────────────────────────────────── */
+  #video-section {
+    padding: 100px 5vw;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid var(--cc-border);
+    border-bottom: 1px solid var(--cc-border);
+  }
+
+  .video-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+
+  .video-wrap {
+    position: relative;
+    margin-top: 48px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--cc-navy-mid);
+    aspect-ratio: 16/9;
+    cursor: pointer;
+  }
+
+  .video-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 20px;
+    background: linear-gradient(135deg, var(--cc-navy-mid) 0%, rgba(13,31,60,0.8) 100%);
+  }
+
+  .play-btn {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--cc-green);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 0 0 16px rgba(34,196,114,0.1);
+  }
+
+  .video-wrap:hover .play-btn {
+    transform: scale(1.1);
+    background: var(--cc-green-dark);
+  }
+
+  .play-btn svg { width: 28px; height: 28px; fill: var(--cc-navy-deep); margin-left: 4px; }
+  .video-caption { font-size: 15px; color: var(--cc-muted); margin-top: 16px; }
+
+  /* ─── CTA FINAL ───────────────────────────────────── */
+  #cta-final {
+    padding: 120px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(34,196,114,0.08) 0%, transparent 70%);
+  }
+
+  .cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+  .cta-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    color: var(--cc-white);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-sub {
+    font-size: 18px;
+    color: var(--cc-gray);
+    font-weight: 300;
+    margin-bottom: 44px;
+    line-height: 1.6;
+  }
+
+  .cta-actions {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+
+  .cta-trust {
+    display: flex; align-items: center; gap: 24px;
+    font-size: 13px; color: var(--cc-muted);
+    margin-top: 8px;
+  }
+
+  .trust-item { display: flex; align-items: center; gap: 6px; }
+  .trust-check { color: var(--cc-green); font-weight: 700; }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    padding: 40px 5vw;
+    border-top: 1px solid var(--cc-border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .footer-logo img { height: 26px; filter: brightness(0) invert(1) opacity(0.6); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--cc-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cc-white); }
+  .footer-copy { font-size: 13px; color: var(--cc-muted); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .process-grid { grid-template-columns: repeat(2,1fr); }
+    .features-grid { grid-template-columns: repeat(2,1fr); }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .logos-stats { gap: 24px; flex-wrap: wrap; }
+    nav .nav-links { display: none; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .process-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── ANIMATIONS ────────────────────────────────────  */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ════════════════════════════════════════════ -->
+<nav>
+  <a href="https://coincarriere.com/ma/" class="nav-logo">
+    <img src="https://cdn.coincarriere.com/wp-content/uploads/2025/11/1762829178875-w23oav1d4pb.png" alt="CoinCarrière">
+  </a>
+  <div class="nav-links">
+    <a href="https://coincarriere.com/fr/welcome-cv">Espace Candidat</a>
+    <a href="https://coincarriere.com/fr/blog/">Blog</a>
+    <a href="https://coincarriere.com/login">Connexion</a>
+    <a href="https://coincarriere.com/register?type=company" class="nav-cta">Publier une annonce</a>
+  </div>
+</nav>
+
+
+<!-- ═══ SECTION 1 — HERO ═══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+
+    <div class="hero-content">
+      <div class="hero-badge">Espace Recruteur · Maroc</div>
+
+      <h1 class="hero-title">
+        Recrutez le bon profil,<br>
+        <span class="accent">plus vite</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Publiez votre offre en quelques minutes, recevez des candidatures qualifiées et gérez tout votre recrutement sur une seule plateforme.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://coincarriere.com/register?type=company" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Publier votre annonce maintenant
+        </a>
+        <span class="hero-free">Gratuit pour commencer — aucune carte bancaire requise</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-float-card float-top">
+        <div class="float-label">Nouvelles candidatures</div>
+        <div class="float-value">+12 aujourd'hui</div>
+      </div>
+
+      <div class="dashboard-mock">
+        <div class="dash-header">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <div class="dash-title-bar">CoinCarrière — Pipeline de recrutement</div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="stat-card">
+              <div class="stat-num green">24</div>
+              <div class="stat-label">Candidatures</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">8</div>
+              <div class="stat-label">En entretien</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Offres envoyées</div>
+            </div>
+          </div>
+
+          <div class="dash-pipeline-title">Pipeline Kanban</div>
+          <div class="pipeline">
+            <div class="pipe-col">
+              <div class="pipe-col-title">Reçus</div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#22c472">AS</div><div class="cand-name">Amine S.</div></div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#4b9ef5">LM</div><div class="cand-name">Leila M.</div></div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#f59e0b">KB</div><div class="cand-name">Karim B.</div></div>
+            </div>
+            <div class="pipe-col active">
+              <div class="pipe-col-title">Qualifiés</div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#a78bfa">SM</div><div class="cand-name">Sara M.</div></div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#22c472">YA</div><div class="cand-name">Yassine A.</div></div>
+            </div>
+            <div class="pipe-col">
+              <div class="pipe-col-title">Entretien</div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#f59e0b">HB</div><div class="cand-name">Hasnaa B.</div></div>
+            </div>
+            <div class="pipe-col">
+              <div class="pipe-col-title">Offre</div>
+              <div class="candidate-card"><div class="cand-avatar" style="background:#22c472">RO</div><div class="cand-name">Reda O.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-float-card float-bottom">
+        <div class="float-label">Temps de recrutement moyen</div>
+        <div class="float-value">7 jours</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 2 — PREUVE SOCIALE ════════════════════ -->
+<section id="logos">
+  <p class="logos-label">+459 entreprises marocaines recrutent sur CoinCarrière</p>
+
+  <div class="logos-strip">
+    <div class="logos-track" id="logoTrack">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/tersea.png?v=2" alt="Tersea">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/simplify.png?v=2" alt="Simplify">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/eloan.png?v=2" alt="Eloan">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/sogea-maroc.png?v=2" alt="Sogea Maroc">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/graham-call.png?v=2" alt="Graham Call">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/marjane-market.jpg?v=2" alt="Marjane">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/digital-media-africa.png?v=2" alt="Digital Media Africa">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/axa-services-maroc.png?v=2" alt="AXA Maroc">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/beinterim.jpg?v=2" alt="Beinterim">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/watermelon-hub.jpg?v=2" alt="Watermelon Hub">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/lear-corporation-meknes.png?v=2" alt="Lear Corporation">
+      <!-- duplicate for seamless loop -->
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/tersea.png?v=2" alt="Tersea">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/simplify.png?v=2" alt="Simplify">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/eloan.png?v=2" alt="Eloan">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/sogea-maroc.png?v=2" alt="Sogea Maroc">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/graham-call.png?v=2" alt="Graham Call">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/marjane-market.jpg?v=2" alt="Marjane">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/digital-media-africa.png?v=2" alt="Digital Media Africa">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/axa-services-maroc.png?v=2" alt="AXA Maroc">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/beinterim.jpg?v=2" alt="Beinterim">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/watermelon-hub.jpg?v=2" alt="Watermelon Hub">
+      <img class="logo-item" src="https://cdn.coincarriere.com/logos/lear-corporation-meknes.png?v=2" alt="Lear Corporation">
+    </div>
+  </div>
+
+  <div class="logos-stats">
+    <div class="lstat" data-reveal>
+      <div class="lstat-num">459+</div>
+      <div class="lstat-label">Entreprises actives</div>
+    </div>
+    <div class="lstat" data-reveal class="delay-1">
+      <div class="lstat-num">4 946+</div>
+      <div class="lstat-label">Offres publiées</div>
+    </div>
+    <div class="lstat" data-reveal class="delay-2">
+      <div class="lstat-num">100%</div>
+      <div class="lstat-label">Gratuit pour commencer</div>
+    </div>
+    <div class="lstat" data-reveal class="delay-3">
+      <div class="lstat-num">7 jours</div>
+      <div class="lstat-label">Délai de recrutement moyen</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 3 — PROCESSUS ══════════════════════════ -->
+<section id="process">
+  <div data-reveal>
+    <p class="section-label">Simple et efficace</p>
+    <h2 class="section-title">Du poste ouvert à l'embauche</h2>
+    <p class="section-sub">Un processus clair en 4 étapes. Aucune formation requise. Opérationnel dès le premier jour.</p>
+  </div>
+
+  <div class="process-grid">
+
+    <div class="process-step" data-reveal>
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </div>
+      <div class="step-title">Publiez</div>
+      <div class="step-desc">Décrivez le poste, les compétences et la localisation. Votre annonce est en ligne en moins de 5 minutes.</div>
+    </div>
+
+    <div class="process-step" data-reveal class="delay-1">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="step-title">Recevez</div>
+      <div class="step-desc">Les candidats qualifiés postulent directement. Filtrez par compétence, expérience ou localisation.</div>
+    </div>
+
+    <div class="process-step" data-reveal class="delay-2">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="step-title">Évaluez</div>
+      <div class="step-desc">Pipeline visuel kanban, notes, planification d'entretiens. Tout votre suivi en un coup d'œil.</div>
+    </div>
+
+    <div class="process-step" data-reveal class="delay-3">
+      <div class="step-num">04</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="step-title">Embauchez</div>
+      <div class="step-desc">Envoyez l'offre au candidat retenu et suivez sa réponse en temps réel. Recrutement terminé.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 4 — AVANTAGES ══════════════════════════ -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-header" data-reveal>
+      <p class="section-label">Fonctionnalités</p>
+      <h2 class="section-title">Tout ce qu'il faut pour recruter</h2>
+      <p class="section-sub">Les outils essentiels, sans la complexité. Prêt à l'emploi dès le premier jour.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="feature-title">Pipeline visuel</div>
+        <div class="feature-desc">Suivez chaque candidat dans un pipeline kanban clair et intuitif. Déplacez-les d'une étape à l'autre en un clic.</div>
+      </div>
+
+      <div class="feature-card" data-reveal class="delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feature-title">Travail en équipe</div>
+        <div class="feature-desc">Invitez vos collègues, attribuez des rôles, partagez des notes et des évaluations sur chaque candidat.</div>
+      </div>
+
+      <div class="feature-card" data-reveal class="delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="feature-title">Entretiens intégrés</div>
+        <div class="feature-desc">Planifiez les entretiens, assignez les interviewers et collectez les feedbacks au même endroit.</div>
+      </div>
+
+      <div class="feature-card" data-reveal>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="feature-title">Page carrière</div>
+        <div class="feature-desc">Une page carrière à votre image, automatiquement générée avec toutes vos offres en cours.</div>
+      </div>
+
+      <div class="feature-card" data-reveal class="delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="feature-title">Analytics</div>
+        <div class="feature-desc">Temps d'embauche, sources efficaces, taux de conversion. Mesurez et optimisez votre recrutement.</div>
+      </div>
+
+      <div class="feature-card" data-reveal class="delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="feature-title">Accompagnement dédié</div>
+        <div class="feature-desc">Notre équipe vous accompagne à chaque étape. Besoin d'aide pour rédiger une annonce ? On est là.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 5 — TÉMOIGNAGE + STATS ════════════════ -->
+<section id="testimonial">
+  <div class="testimonial-grid">
+
+    <div data-reveal>
+      <p class="section-label">Ils nous font confiance</p>
+      <h2 class="section-title" style="margin-bottom: 32px;">Ce que disent<br>nos recruteurs</h2>
+
+      <blockquote>
+        <div class="quote-icon">"</div>
+        <p>Depuis qu'on utilise CoinCarrière, on reçoit trois fois plus de candidatures qualifiées. Le pipeline kanban nous a complètement changé la façon de travailler en équipe.</p>
+        <div class="quote-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Salma Moussaoui</div>
+            <div class="author-role">DRH — Synergy Call, Casablanca</div>
+          </div>
+        </div>
+      </blockquote>
+    </div>
+
+    <div class="stats-stack" data-reveal class="delay-2">
+      <div class="stat-big">
+        <div class="stat-big-num">3×</div>
+        <div class="stat-big-label">plus de candidatures qualifiées reçues en moyenne sur CoinCarrière</div>
+      </div>
+      <div class="stat-big">
+        <div class="stat-big-num">-60%</div>
+        <div class="stat-big-label">de temps passé à gérer les candidatures grâce au pipeline visuel</div>
+      </div>
+      <div class="stat-big">
+        <div class="stat-big-num">7j</div>
+        <div class="stat-big-label">délai moyen entre la publication et la première embauche</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 6 — VIDÉO ══════════════════════════════ -->
+<section id="video-section">
+  <div class="video-inner">
+    <div data-reveal>
+      <p class="section-label">Découvrez la plateforme</p>
+      <h2 class="section-title">Voyez CoinCarrière en action</h2>
+      <p class="section-sub" style="margin: 0 auto;">De la publication d'annonce à l'embauche en 4 étapes — en moins de 3 minutes.</p>
+    </div>
+
+    <div class="video-wrap" data-reveal>
+      <div class="video-placeholder">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,31,60,0.9),rgba(22,45,82,0.7))"></div>
+        <div style="position:relative;z-index:1;text-align:center">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <p style="margin-top:16px;font-family:'Sora',sans-serif;font-size:17px;font-weight:600;color:white">Voir la démo produit</p>
+          <p style="font-size:13px;color:var(--cc-gray);margin-top:6px">2 min 45 sec</p>
+        </div>
+      </div>
+    </div>
+    <p class="video-caption">Aucun engagement requis — explorez librement la plateforme.</p>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 7 — CTA FINAL ══════════════════════════ -->
+<section id="cta-final">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <div data-reveal>
+      <h2 class="cta-title">Votre prochain recrutement<br>commence ici</h2>
+      <p class="cta-sub">Publiez votre première annonce en moins de 5 minutes.<br>Gratuit pour commencer, sans engagement.</p>
+    </div>
+
+    <div class="cta-actions" data-reveal class="delay-1">
+      <a href="https://coincarriere.com/register?type=company" class="btn-primary" style="font-size:17px;padding:20px 44px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Publier votre annonce maintenant
+      </a>
+
+      <div class="cta-trust">
+        <div class="trust-item"><span class="trust-check">✓</span> Gratuit pour commencer</div>
+        <div class="trust-item"><span class="trust-check">✓</span> Aucune carte bancaire</div>
+        <div class="trust-item"><span class="trust-check">✓</span> En ligne en 5 minutes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">
+    <img src="https://cdn.coincarriere.com/wp-content/uploads/2025/11/1762829178875-w23oav1d4pb.png" alt="CoinCarrière">
+  </div>
+  <div class="footer-links">
+    <a href="https://coincarriere.com/fr/welcome-cv">Espace Candidat</a>
+    <a href="https://coincarriere.com/fr/blog/">Blog</a>
+    <a href="https://coincarriere.com/fr/contact/">Contact</a>
+    <a href="https://coincarriere.com/fr/privacy/">Confidentialité</a>
+    <a href="https://coincarriere.com/fr/terms/">Conditions</a>
+  </div>
+  <div class="footer-copy">© 2026 CoinCarrière. Tous droits réservés.</div>
+</footer>
+
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+document.querySelector('.video-wrap').addEventListener('click', function() {
+  this.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border-radius:16px"></iframe>';
+});
+</script>
+
+</body>
+</html>
